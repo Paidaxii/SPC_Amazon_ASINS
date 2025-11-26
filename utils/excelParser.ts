@@ -1,5 +1,10 @@
 import * as XLSX from 'xlsx';
 
+export interface LookupResult {
+  value: string;
+  image?: string;
+}
+
 /**
  * Parses a File (Excel or Text) and returns raw 2D string array.
  */
@@ -60,23 +65,25 @@ export const parseTextData = (text: string): string[][] => {
  * Forward: Col A -> Col B
  * Reverse: Col B -> Col A
  * Always uses the LAST occurrence of the key.
+ * Captures Col C as Image URL.
  */
-export const createLookupMap = (data: string[][], reverse: boolean = false): Map<string, string> => {
-  const map = new Map<string, string>();
+export const createLookupMap = (data: string[][], reverse: boolean = false): Map<string, LookupResult> => {
+  const map = new Map<string, LookupResult>();
 
   data.forEach((row) => {
     if (row.length < 2) return;
 
-    // Col A is index 0, Col B is index 1
+    // Col A is index 0, Col B is index 1, Col C is index 2
     const colA = row[0] !== undefined ? String(row[0]).trim() : '';
     const colB = row[1] !== undefined ? String(row[1]).trim() : '';
+    const colC = row[2] !== undefined ? String(row[2]).trim() : undefined;
 
     if (reverse) {
       // Key: ASIN (Col B), Value: SPC (Col A)
-      if (colB) map.set(colB, colA);
+      if (colB) map.set(colB, { value: colA, image: colC });
     } else {
       // Key: SPC (Col A), Value: ASIN (Col B)
-      if (colA) map.set(colA, colB);
+      if (colA) map.set(colA, { value: colB, image: colC });
     }
   });
 

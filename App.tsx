@@ -133,7 +133,7 @@ const App: React.FC = () => {
                       <textarea
                         value={pasteContent}
                         onChange={(e) => setPasteContent(e.target.value)}
-                        placeholder="Paste your reference data here... (Col A | Col B)"
+                        placeholder="Paste your reference data here... (Col A | Col B | Col C for images)"
                         className="w-full h-40 p-3 bg-slate-50 border-2 border-slate-200 rounded-lg focus:outline-none focus:border-indigo-400 focus:bg-white text-sm font-mono resize-none"
                       />
                       <div className="flex justify-end">
