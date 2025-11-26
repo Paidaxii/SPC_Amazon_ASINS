@@ -1,0 +1,5 @@
+{
+  "name": "SPC-ASIN Matcher",
+  "description": "A high-performance utility to batch query ASINs from SPCs (and vice-versa). Supports Excel/TXT/Paste for reference data and bidirectional lookups.",
+  "requestFramePermissions": []
+}
