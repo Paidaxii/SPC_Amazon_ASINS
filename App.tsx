@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useMemo } from 'react';
-import { FileSpreadsheet, AlertCircle, CheckCircle2, ArrowRightLeft, FileText, ClipboardList } from 'lucide-react';
+import { FileSpreadsheet, AlertCircle, CheckCircle2, ArrowRightLeft, FileText, ClipboardList, Download } from 'lucide-react';
 import { Dropzone } from './components/Dropzone';
 import { IOArea } from './components/IOArea';
 import { parseReferenceFile, parseTextData, createLookupMap } from './utils/excelParser';
@@ -101,10 +101,21 @@ const App: React.FC = () => {
         {/* Step 1: Reference Data Input */}
         <section className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
           <div className="px-6 py-3 border-b border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row justify-between items-center gap-3">
-            <h2 className="text-sm font-semibold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">1</span>
-              Load Reference Table
-            </h2>
+            <div className="flex items-center gap-4">
+              <h2 className="text-sm font-semibold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">1</span>
+                Load Reference Table
+              </h2>
+              <a
+                href="https://www.kdocs.cn/l/ca2cd52L3tXE"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700 hover:underline bg-indigo-50 px-2 py-1 rounded border border-indigo-100 transition-colors"
+              >
+                <Download className="w-3 h-3" />
+                下载表格
+              </a>
+            </div>
             
             {/* Input Type Switcher */}
             <div className="flex bg-slate-200/60 p-1 rounded-lg">
